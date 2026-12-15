@@ -116,6 +116,7 @@ else
   elif [ -f ~/.bash_profile ]; then
     source ~/.bash_profile
   fi
+  export PATH="$PATH:/opt/homebrew/bin"
 fi
 
 # Set up Gradle directory
