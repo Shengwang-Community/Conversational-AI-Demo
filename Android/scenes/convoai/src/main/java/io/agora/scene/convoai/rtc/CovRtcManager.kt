@@ -123,6 +123,9 @@ object CovRtcManager {
             autoSubscribeAudio = true
             autoSubscribeVideo = true
         }
+        // POC: Enable Convo AI playout feedback before joining RTC.
+        val playoutFeedbackResult = rtcEngine?.setParameters("{\"rtc.audio.enable_convo_ai_playout_feedback\":true}")
+        CovLogger.d(TAG, "Set Convo AI playout feedback before join: ret=$playoutFeedbackResult")
         val ret = rtcEngine?.joinChannel(rtcToken, channelName, uid, channelOptions)
         CovLogger.d(TAG, "Joining RTC channel: $channelName, uid: $uid")
         if (ret == ERR_OK) {

@@ -111,6 +111,9 @@ extension RTCManager: RTCManagerProtocol {
         options.publishCameraTrack = false
         options.autoSubscribeAudio = true
         options.autoSubscribeVideo = true
+        // POC: Enable Convo AI playout feedback before joining RTC.
+        let playoutFeedbackResult = rtcEngine.setParameters("{\"rtc.audio.enable_convo_ai_playout_feedback\":true}")
+        ConvoAILogger.info("Set Convo AI playout feedback before join: ret=\(playoutFeedbackResult)")
         let _ = rtcEngine.joinChannel(byToken: rtcToken, channelId: channelName, uid: UInt(uid) ?? 0, mediaOptions: options)
     }
     
