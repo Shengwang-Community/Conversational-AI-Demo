@@ -140,24 +140,36 @@ fi
 curl -L -v -H "X-JFrog-Art-Api:${JFROG_API_KEY}" -o app/src/main/assets/dev_env_config.json "${dev_env_config_url}" || exit 1
 echo "Environment config file download completed, saved to app/src/main/assets/dev_env_config.json"
 
-# download native sdk if need
-if [[ ! -z ${sdk_url} && "${sdk_url}" != 'none' ]]; then
-    zip_name=${sdk_url##*/}
-    echo "Start downloading SDK..."
-    curl -L -v -H "X-JFrog-Art-Api:${JFROG_API_KEY}" -O $sdk_url || exit 1
-    7za x ./$zip_name -y
+# Download and install the requested Android SDK before enabling local dependencies.
+if [[ -n ${sdk_url} && "${sdk_url}" != 'none' ]]; then
+    (
+        sdk_workdir=$(mktemp -d "${TMPDIR:-/tmp}/convoai-android-sdk.XXXXXXXX") || exit 1
+        trap 'rm -r -- "$sdk_workdir"' EXIT
 
-    unzip_name=`ls -S -d */ | grep Agora`
-    echo unzip_name: $unzip_name
+        echo "Start downloading SDK..."
+        curl -fLsS -H "X-JFrog-Art-Api:${JFROG_API_KEY}" -o "$sdk_workdir/sdk.zip" "$sdk_url" || exit 1
+        (cd "$sdk_workdir" && 7za x sdk.zip -y) || exit 1
 
-    mkdir -p common/agora-sdk
+        sdk_source=""
+        for sdk_root in Shengwang_Native_SDK_for_Android_FULL Agora_Native_SDK_for_Android_FULL; do
+            candidate="$sdk_workdir/$sdk_root/rtc/sdk"
+            [[ -s "$candidate/agora-rtc-sdk.jar" ]] || continue
+            if [[ -n "$sdk_source" ]]; then
+                echo "ERROR: SDK archive contains both supported Android FULL packages." >&2
+                exit 1
+            fi
+            sdk_source="$candidate"
+        done
+        if [[ -z "$sdk_source" ]]; then
+            echo "ERROR: agora-rtc-sdk.jar is missing from rtc/sdk in either supported Android FULL package." >&2
+            exit 1
+        fi
 
-    echo source sdk path: "${unzip_name}rtc/sdk/"
-    cp -a ${unzip_name}rtc/sdk/. common/agora-sdk/
-    ls common/agora-sdk/
+        echo "Copying SDK from $sdk_source to common/agora-sdk/"
+        mkdir -p common/agora-sdk && cp -a "$sdk_source/." common/agora-sdk/ || exit 1
+    ) || exit 1
 
-    # config app global properties
-    sed -ie "s#$(sed -n '/USE_LOCAL_SDK/p' gradle.properties)#USE_LOCAL_SDK=true#g" gradle.properties
+    sed -ie 's/^USE_LOCAL_SDK=.*/USE_LOCAL_SDK=true/' gradle.properties || exit 1
 fi
 
 # config app global properties
