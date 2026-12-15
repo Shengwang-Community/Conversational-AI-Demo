@@ -84,7 +84,7 @@ camerax-view = { module = "androidx.camera:camera-view", version.ref = "camerax"
 commons-codec = { module = "commons-codec:commons-codec", version.ref = "commons-codec" }
 # rtc
 agora-rtc = { module = "cn.shengwang.rtc:full-sdk", version.ref = "agora-rtc-full" }
-agora-rtm = { module = "cn.shengwang.rtm:android-java", version.ref = "agora-rtm" }
+agora-rtm = { module = "cn.shengwang.rtm:android-java-lite", version.ref = "agora-rtm" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
