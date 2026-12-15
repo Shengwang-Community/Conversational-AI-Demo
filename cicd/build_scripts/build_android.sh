@@ -151,17 +151,22 @@ if [[ -n ${sdk_url} && "${sdk_url}" != 'none' ]]; then
         (cd "$sdk_workdir" && 7za x sdk.zip -y) || exit 1
 
         sdk_source=""
-        for sdk_root in Shengwang_Native_SDK_for_Android_FULL Agora_Native_SDK_for_Android_FULL; do
-            candidate="$sdk_workdir/$sdk_root/rtc/sdk"
+        for sdk_root in "$sdk_workdir"/*; do
+            case "${sdk_root##*/}" in
+                *Agora*|*Shengwang*) ;;
+                *) continue ;;
+            esac
+
+            candidate="$sdk_root/rtc/sdk"
             [[ -s "$candidate/agora-rtc-sdk.jar" ]] || continue
             if [[ -n "$sdk_source" ]]; then
-                echo "ERROR: SDK archive contains both supported Android FULL packages." >&2
+                echo "ERROR: Multiple Agora or Shengwang directories contain rtc/sdk/agora-rtc-sdk.jar." >&2
                 exit 1
             fi
             sdk_source="$candidate"
         done
         if [[ -z "$sdk_source" ]]; then
-            echo "ERROR: agora-rtc-sdk.jar is missing from rtc/sdk in either supported Android FULL package." >&2
+            echo "ERROR: agora-rtc-sdk.jar is missing from rtc/sdk under an Agora or Shengwang directory." >&2
             exit 1
         fi
 
