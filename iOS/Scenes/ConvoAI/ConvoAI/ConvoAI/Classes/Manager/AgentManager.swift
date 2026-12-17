@@ -203,9 +203,6 @@ class AgentManager: AgentAPI {
 enum AgentServiceUrl {
     static let retryCount = 1
     static let version = "v5"
-    static var baseUrl: String {
-        return AppContext.shared.baseServerUrl + "/"
-    }
     
     private static let apiPrefix = "convoai/\(version)"
     
@@ -237,7 +234,7 @@ enum AgentServiceUrl {
     }
         
     public func toHttpUrlString() -> String {
-        return Self.baseUrl + Self.apiPrefix + "/" + endpoint
+        return AppContext.shared.toolboxRequestURL("\(Self.apiPrefix)/\(endpoint)")
     }
 }
 

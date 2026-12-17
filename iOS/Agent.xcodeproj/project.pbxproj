@@ -25,6 +25,8 @@
 		C90DB238F58E4FD00DF62C12 /* AgentToolkitIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1D11A41AC1D3652DECE4BCF /* AgentToolkitIntegrationTests.swift */; };
 		D0E100012E10000100D10001 /* DeveloperEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0E100022E10000100D10001 /* DeveloperEnvironment.swift */; };
 		D0E100032E10000100D10001 /* DeveloperEnvironmentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0E100042E10000100D10001 /* DeveloperEnvironmentTests.swift */; };
+		D0E100032E10000100D10002 /* ToolboxURLTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0E100042E10000100D10002 /* ToolboxURLTests.swift */; };
+		D0E100032E10000100D10003 /* ToolboxURL.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0E100042E10000100D10003 /* ToolboxURL.swift */; };
 		E0A100012E10000100F10001 /* AgentPreset.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0A100022E10000100F10001 /* AgentPreset.swift */; };
 		E0A100032E10000100F10001 /* SpatiusConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0A100042E10000100F10001 /* SpatiusConfig.swift */; };
 		E0A100052E10000100F10001 /* SpatiusConfigTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0A100062E10000100F10001 /* SpatiusConfigTests.swift */; };
@@ -82,6 +84,8 @@
 		C15F651B9956858BE3FA8B17 /* Pods-Agent-cn.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Agent-cn.debug.xcconfig"; path = "Target Support Files/Pods-Agent-cn/Pods-Agent-cn.debug.xcconfig"; sourceTree = "<group>"; };
 		D0E100022E10000100D10001 /* DeveloperEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DeveloperEnvironment.swift; path = Scenes/ConvoAI/ConvoAI/ConvoAI/Classes/Main/DeveloperMode/DeveloperEnvironment.swift; sourceTree = SOURCE_ROOT; };
 		D0E100042E10000100D10001 /* DeveloperEnvironmentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeveloperEnvironmentTests.swift; sourceTree = "<group>"; };
+		D0E100042E10000100D10002 /* ToolboxURLTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolboxURLTests.swift; sourceTree = "<group>"; };
+		D0E100042E10000100D10003 /* ToolboxURL.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ToolboxURL.swift; path = Common/Common/Classes/Network/ToolboxURL.swift; sourceTree = SOURCE_ROOT; };
 		D50A426C2ED71BDFC45A5B54 /* Pods_Agent_cn_Agent_cnTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Agent_cn_Agent_cnTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		D91E55880AF6C3438FDDFFF6 /* Pods-Agent.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Agent.release.xcconfig"; path = "Target Support Files/Pods-Agent/Pods-Agent.release.xcconfig"; sourceTree = "<group>"; };
 		E0A100022E10000100F10001 /* AgentPreset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AgentPreset.swift; path = Scenes/ConvoAI/ConvoAI/ConvoAI/Classes/Model/AgentPreset.swift; sourceTree = SOURCE_ROOT; };
@@ -233,6 +237,8 @@
 				C0C100062E10000100B10001 /* OnDeviceAinsTests.swift */,
 				D0E100022E10000100D10001 /* DeveloperEnvironment.swift */,
 				D0E100042E10000100D10001 /* DeveloperEnvironmentTests.swift */,
+				D0E100042E10000100D10002 /* ToolboxURLTests.swift */,
+				D0E100042E10000100D10003 /* ToolboxURL.swift */,
 				C0AA00312E11000100A10001 /* AgentSettingManagerTemporaryRtcConfigTests.swift */,
 				C0AA002F2E11000100A10001 /* AppContextTemporaryRtcConfigTests.swift */,
 				F1D11A41AC1D3652DECE4BCF /* AgentToolkitIntegrationTests.swift */,
@@ -525,6 +531,8 @@
 				C0C100052E10000100B10001 /* OnDeviceAinsTests.swift in Sources */,
 				D0E100012E10000100D10001 /* DeveloperEnvironment.swift in Sources */,
 				D0E100032E10000100D10001 /* DeveloperEnvironmentTests.swift in Sources */,
+				D0E100032E10000100D10002 /* ToolboxURLTests.swift in Sources */,
+				D0E100032E10000100D10003 /* ToolboxURL.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -695,7 +703,7 @@
 				CODE_SIGN_ENTITLEMENTS = "Agent-cn.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 26112511;
+				CURRENT_PROJECT_VERSION = 26121712;
 				DEVELOPMENT_TEAM = 48TB6ZZL5S;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -746,7 +754,7 @@
 				CODE_SIGN_ENTITLEMENTS = "Agent-cn.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 26112511;
+				CURRENT_PROJECT_VERSION = 26121712;
 				DEVELOPMENT_TEAM = 48TB6ZZL5S;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;

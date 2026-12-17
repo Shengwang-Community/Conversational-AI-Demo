@@ -14,7 +14,7 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Toast
 import androidx.core.view.isVisible
-import io.agora.scene.common.constant.ServerConfig.toolBoxUrl
+import io.agora.scene.common.constant.ServerConfig
 import io.agora.scene.common.ui.BaseActivity
 import io.agora.scene.common.ui.LoadingDialog
 import io.agora.scene.common.util.CommonLogger
@@ -32,7 +32,7 @@ class SSOWebViewActivity : BaseActivity<CovActivitySsoBinding>() {
     companion object {
         private const val TAG = "SSOWebViewActivity"
 
-        private val ssoUrl: String get() = "$toolBoxUrl/v1/convoai/sso/login"
+        private val ssoUrl: String get() = ServerConfig.toolboxRequestUrl("v1/convoai/sso/login")
 
         private const val ssoCallbackPath = "v1/convoai/sso/callback"
     }

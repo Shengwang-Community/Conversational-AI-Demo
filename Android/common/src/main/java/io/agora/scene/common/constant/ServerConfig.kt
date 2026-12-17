@@ -2,6 +2,7 @@ package io.agora.scene.common.constant
 
 import com.google.gson.annotations.SerializedName
 import io.agora.scene.common.net.ApiManager
+import io.agora.scene.common.net.ToolboxUrl
 
 data class EnvConfig(
     @SerializedName("env_name")
@@ -92,6 +93,8 @@ object ServerConfig {
     @JvmStatic
     var toolBoxUrl: String = ""
         private set
+
+    fun toolboxRequestUrl(path: String): String = ToolboxUrl.join(toolBoxUrl, path)
 
     @JvmStatic
     val serviceVersion = "v5"

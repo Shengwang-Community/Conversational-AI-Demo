@@ -68,13 +68,9 @@ protocol IOTApiProtocol {
 class IOTApiManager: IOTApiProtocol {
     private let SERVICE_VERSION = "v1"
     
-    private var baseUrl: String {
-        return AppContext.shared.baseServerUrl
-    }
-    
     // MARK: - Fetch Presets
     func fetchPresets(requestId: String, completion: @escaping (IOTRequestError?, [CovIotPreset]?) -> Void) {
-        let url = "\(baseUrl)/convoai-iot/\(SERVICE_VERSION)/presets/list"
+        let url = AppContext.shared.toolboxRequestURL("convoai-iot/\(SERVICE_VERSION)/presets/list")
         let parameters: [String: Any] = [
             "request_id": requestId
         ]
@@ -113,7 +109,7 @@ class IOTApiManager: IOTApiProtocol {
             return
         }
         
-        let url = "\(baseUrl)/convoai-iot/\(SERVICE_VERSION)/auth/token/generate"
+        let url = AppContext.shared.toolboxRequestURL("convoai-iot/\(SERVICE_VERSION)/auth/token/generate")
         let parameters: [String: Any] = [
             "request_id": UUID().uuidString,
             "device_id": deviceId
@@ -158,7 +154,7 @@ class IOTApiManager: IOTApiProtocol {
             return
         }
         
-        let url = "\(baseUrl)/convoai-iot/\(SERVICE_VERSION)/device/preset/update"
+        let url = AppContext.shared.toolboxRequestURL("convoai-iot/\(SERVICE_VERSION)/device/preset/update")
         let parameters: [String: Any] = [
             "request_id": UUID().uuidString,
             "device_id": deviceId,

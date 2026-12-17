@@ -14,7 +14,7 @@ class ToolBoxApiManager: NSObject {
     public typealias LatencyReportSuccessClosure = (TimeInterval?) -> Void
     
     func reportEvent(event: ReportEvent, success: NetworkManager.SuccessClosure?, failure: NetworkManager.FailClosure?) {
-        let url = "\(AppContext.shared.baseServerUrl)/convoai/v5/events/report"
+        let url = AppContext.shared.toolboxRequestURL("convoai/v5/events/report")
         let parameter = [
             "app_id": event.appId.stringValue(),
             "scene_id": event.sceneId.stringValue(),
@@ -30,7 +30,7 @@ class ToolBoxApiManager: NSObject {
     }
     
     func getReportInfo(appId:String, sceneId: String, success: NetworkManager.SuccessClosure?, failure: NetworkManager.FailClosure?) {
-        let url = "\(AppContext.shared.baseServerUrl)/convoai/v5/events/stat"
+        let url = AppContext.shared.toolboxRequestURL("convoai/v5/events/stat")
         let parameter = [
             "app_id": appId,
             "scene_id": sceneId,
@@ -45,7 +45,7 @@ class ToolBoxApiManager: NSObject {
         success: @escaping LatencyReportSuccessClosure,
         failure: NetworkManager.FailClosure?
     ) {
-        let url = "\(AppContext.shared.baseServerUrl)/convoai/v5/agent/metrics/report"
+        let url = AppContext.shared.toolboxRequestURL("convoai/v5/agent/metrics/report")
 
         let parameters: [String: Any] = [
             "agent_id": session.agentId ?? "",
@@ -116,7 +116,7 @@ class ToolBoxApiManager: NSObject {
                             imageData: Data,
                             success: NetworkManager.SuccessClosure?,
                             failure: NetworkManager.FailClosure?) {
-        let url = "\(AppContext.shared.baseServerUrl)/v1/convoai/upload/image"
+        let url = AppContext.shared.toolboxRequestURL("v1/convoai/upload/image")
         let parameters = [
             "request_id": requestId,
             "src": "ios",
@@ -145,7 +145,7 @@ class ToolBoxApiManager: NSObject {
                             imageData: Data,
                             success: @escaping UploadSuccessClosure,
                             failure: NetworkManager.FailClosure?) {
-        let url = "\(AppContext.shared.baseServerUrl)/v1/convoai/upload/image"
+        let url = AppContext.shared.toolboxRequestURL("v1/convoai/upload/image")
         let parameters = [
             "request_id": requestId,
             "src": "ios",
@@ -177,7 +177,7 @@ class ToolBoxApiManager: NSObject {
     public func uploadFile(filePath: String,
                            success: @escaping UploadSuccessClosure,
                            failure: NetworkManager.FailClosure?) {
-        let url = "\(AppContext.shared.baseServerUrl)/v1/convoai/upload/file"
+        let url = AppContext.shared.toolboxRequestURL("v1/convoai/upload/file")
         let parameters = [
             "request_id": UUID().uuidString,
             "src": "ios",
@@ -219,7 +219,7 @@ class ToolBoxApiManager: NSObject {
                                bio: String,
                                success: NetworkManager.SuccessClosure?,
                                failure: NetworkManager.FailClosure?) {
-        let url = "\(AppContext.shared.baseServerUrl)/v1/convoai/sso/user/update"
+        let url = AppContext.shared.toolboxRequestURL("v1/convoai/sso/user/update")
         
         let parameters = [
             "nickname": nickname,
@@ -240,7 +240,7 @@ class ToolBoxApiManager: NSObject {
     ///   - failure: failure callback
     public func getUserInfo(success: NetworkManager.SuccessClosure?,
                             failure: NetworkManager.FailClosure?) {
-        let url = "\(AppContext.shared.baseServerUrl)/v1/convoai/sso/userInfo"
+        let url = AppContext.shared.toolboxRequestURL("v1/convoai/sso/userInfo")
         
         NetworkManager.shared.getRequest(urlString: url,
                                          params: nil,
@@ -258,7 +258,7 @@ class ToolBoxApiManager: NSObject {
                                      env: String,
                                      success: NetworkManager.SuccessClosure?,
                                      failure: NetworkManager.FailClosure?) {
-        let url = "\(hostUrl)/convoai/v5/envs/\(env)/configs"
+        let url = ToolboxURL.join(hostUrl, "convoai/v5/envs/\(env)/configs")
 
         NetworkManager.shared.getRequest(urlString: url,
                                          params: nil,
@@ -271,7 +271,7 @@ class ToolBoxApiManager: NSObject {
     ///   - failure: failure callback
     public func getLatestDemoVersion(success: NetworkManager.SuccessClosure?,
                                      failure: NetworkManager.FailClosure?) {
-        let url = "\(AppContext.shared.baseServerUrl)/convoai/v5/demo/version/latest"
+        let url = AppContext.shared.toolboxRequestURL("convoai/v5/demo/version/latest")
         
         NetworkManager.shared.getRequest(urlString: url,
                                          params: nil,
