@@ -138,18 +138,61 @@ fi
 
 PODFILE_PATH=${PWD}"/iOS/Podfile"
 
-if [[ ! -z ${sdk_url} && "${sdk_url}" != 'none' ]]; then
-    zip_name=${sdk_url##*/}
-    curl -L -v -H "X-JFrog-Art-Api:${JFROG_API_KEY}" -O $sdk_url || exit 1
-    unzip -o ./$zip_name -y
+# Replace the published RTC pod with the SDK archive passed through sdk_url.
+# Every step fails the build instead of silently falling back to CocoaPods.
+if [[ -n "${sdk_url:-}" && "${sdk_url}" != 'none' ]]; then
+    sdk_workdir="$(mktemp -d "${TMPDIR:-/tmp}/convoai-ios-sdk.XXXXXXXX")" || exit 1
+    trap 'rm -rf -- "$sdk_workdir"' EXIT
 
-    unzip_name=`ls -S -d */ | grep Agora`
-    echo unzip_name: $unzip_name
+    echo "Downloading RTC SDK: ${sdk_url}"
+    curl -fL -H "X-JFrog-Art-Api:${JFROG_API_KEY}" -o "${sdk_workdir}/sdk.zip" "${sdk_url}" || exit 1
+    mkdir -p "${sdk_workdir}/unpacked"
+    unzip -o -q "${sdk_workdir}/sdk.zip" -d "${sdk_workdir}/unpacked" || exit 1
 
-    mv "${PWD}/${unzip_name}/libs" "${PWD}/iOS"
+    sdk_libs=""
+    for sdk_root in "${sdk_workdir}/unpacked" "${sdk_workdir}"/unpacked/*; do
+        [[ -d "$sdk_root" ]] || continue
+        case "${sdk_root##*/}" in
+            unpacked|*Agora*|*Shengwang*) ;;
+            *) continue ;;
+        esac
+        candidate="${sdk_root}/libs"
+        [[ -d "${candidate}/AgoraRtcKit.xcframework" ]] || continue
+        if [[ -n "$sdk_libs" ]]; then
+            echo "ERROR: SDK archive contains multiple Agora or Shengwang packages with libs/AgoraRtcKit.xcframework." >&2
+            exit 1
+        fi
+        sdk_libs="$candidate"
+    done
+    if [[ -z "$sdk_libs" ]]; then
+        echo "ERROR: libs/AgoraRtcKit.xcframework is missing from the SDK archive (Agora or Shengwang package)." >&2
+        exit 1
+    fi
+    echo "RTC SDK libs: ${sdk_libs}"
 
-    # Modify podfile
-    sed -i '' "s#pod 'AgoraRtcEngine.*#pod 'sdk', :path => 'sdk.podspec'#g" ${PODFILE_PATH}
+    rm -rf "${PROJECT_PATH}/libs"
+    cp -R "$sdk_libs" "${PROJECT_PATH}/libs" || exit 1
+
+    SDK_PODSPEC="${PROJECT_PATH}/sdk.podspec"
+    if [[ ! -f "$SDK_PODSPEC" ]]; then
+        echo "ERROR: Podspec for the downloaded SDK is missing: ${SDK_PODSPEC}" >&2
+        exit 1
+    fi
+    sdk_pod_name="$(sed -n 's/.*spec\.name[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' "$SDK_PODSPEC" | head -n 1)"
+    if [[ -z "$sdk_pod_name" ]]; then
+        echo "ERROR: Cannot read spec.name from ${SDK_PODSPEC}" >&2
+        exit 1
+    fi
+
+    # The Podfile pod name must match spec.name in sdk.podspec, so derive it
+    # instead of hard-coding "sdk". Matching only the pinned RTC pod line keeps
+    # the commented :path example intact.
+    sed -i '' -E "s#^([[:space:]]*)pod '([A-Za-z0-9_]*RtcEngine[A-Za-z0-9_]*)'.*#\1pod '${sdk_pod_name}', :path => 'sdk.podspec'#g" "$PODFILE_PATH"
+    if ! grep -qE "^[[:space:]]*pod '${sdk_pod_name}', :path => 'sdk.podspec'" "$PODFILE_PATH"; then
+        echo "ERROR: Podfile was not switched to the downloaded SDK (${sdk_pod_name})." >&2
+        exit 1
+    fi
+    echo "Podfile now uses the downloaded SDK: $(grep -n "pod '${sdk_pod_name}', :path" "$PODFILE_PATH" | tail -n 1)"
 fi
 
 cd ${PROJECT_PATH}
