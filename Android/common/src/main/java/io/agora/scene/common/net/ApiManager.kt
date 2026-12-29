@@ -77,19 +77,20 @@ object ApiManager {
     }
 
     fun setBaseURL(url: String) {
-        if (baseUrl == url) {
+        val requestBaseUrl = if (url.isEmpty()) url else ToolboxUrl.join(url)
+        if (baseUrl == requestBaseUrl) {
             return
         }
-        baseUrl = url
         retrofit = Retrofit.Builder()
             .client(
                 SecureOkHttpClient.create()
                     .addInterceptor(DynamicConnectTimeout(listOf(ApiManagerService.requestUploadLog)))
                     .build()
             )
-            .baseUrl(url)
+            .baseUrl(requestBaseUrl)
             .addConverterFactory(GsonConverterFactory.create(gson))
             .build()
+        baseUrl = requestBaseUrl
     }
 
     // ==================== User Related APIs ====================

@@ -112,6 +112,10 @@ import Bugly
         }
     }
     
+    public func toolboxRequestURL(_ path: String) -> String {
+        return ToolboxURL.join(baseServerUrl, path)
+    }
+
     @objc public var environments: [[String : String]] {
         get { return _environments }
     }

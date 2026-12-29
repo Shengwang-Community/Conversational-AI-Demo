@@ -100,6 +100,10 @@
           {
             "class": "DeveloperEnvironmentTests",
             "source": "AgentTests/DeveloperEnvironmentTests.swift"
+          },
+          {
+            "class": "ToolboxURLTests",
+            "source": "AgentTests/ToolboxURLTests.swift"
           }
         ]
       },

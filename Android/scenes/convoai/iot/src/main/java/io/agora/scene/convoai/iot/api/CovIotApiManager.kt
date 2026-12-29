@@ -40,7 +40,7 @@ object CovIotApiManager {
 
     fun fetchPresets(completion: (error: Exception?, List<CovIotPreset>) -> Unit) {
         val requestURL =
-            "${ServerConfig.toolBoxUrl}/convoai-iot/$SERVICE_VERSION/presets/list"
+            ServerConfig.toolboxRequestUrl("convoai-iot/$SERVICE_VERSION/presets/list")
 
         val postBody = JSONObject()
         try {
@@ -93,7 +93,7 @@ object CovIotApiManager {
             return
         }
 
-        val requestURL = "${ServerConfig.toolBoxUrl}/convoai-iot/${SERVICE_VERSION}/auth/token/generate"
+        val requestURL = ServerConfig.toolboxRequestUrl("convoai-iot/${SERVICE_VERSION}/auth/token/generate")
         val postBody = JSONObject()
         try {
             postBody.put("request_id", UUID.randomUUID())
@@ -152,7 +152,7 @@ object CovIotApiManager {
             return
         }
 
-        val requestURL = "${ServerConfig.toolBoxUrl}/convoai-iot/${SERVICE_VERSION}/device/preset/update"
+        val requestURL = ServerConfig.toolboxRequestUrl("convoai-iot/${SERVICE_VERSION}/device/preset/update")
         val postBody = JSONObject()
         try {
             postBody.put("request_id", UUID.randomUUID())

@@ -147,8 +147,7 @@ class LoginViewController: UIViewController {
     
     private func goToSSOViewController() {
         let ssoWebVC = SSOWebViewController()
-        let baseUrl = AppContext.shared.baseServerUrl
-        ssoWebVC.urlString = "\(baseUrl)/v1/convoai/sso/login"
+        ssoWebVC.urlString = AppContext.shared.toolboxRequestURL("v1/convoai/sso/login")
         self.navigationController?.pushViewController(ssoWebVC, animated: true)
     }
     

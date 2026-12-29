@@ -2,6 +2,7 @@ package io.agora.scene.common.debugMode
 
 import com.google.gson.JsonObject
 import io.agora.scene.common.constant.ServerConfig
+import io.agora.scene.common.net.ToolboxUrl
 import io.agora.scene.common.net.SecureOkHttpClient
 import io.agora.scene.common.util.GsonTools
 import kotlinx.coroutines.CoroutineScope
@@ -46,7 +47,7 @@ object DebugApiManager {
     }
     
     private fun fetchEnvConfigs(baseUrl: String, envName: String, completion: (error: Exception?, List<LabTestingConfig>) -> Unit) {
-        val requestURL = "$baseUrl/convoai/$SERVICE_VERSION/envs/$envName/configs"
+        val requestURL = ToolboxUrl.join(baseUrl, "convoai/$SERVICE_VERSION/envs/$envName/configs")
         
         // Build GET request without authentication
         val request = Request.Builder()

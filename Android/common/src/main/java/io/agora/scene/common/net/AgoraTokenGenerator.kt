@@ -132,7 +132,7 @@ object TokenGenerator {
 
     private fun buildHttpRequest(genType: TokenGeneratorType, postBody: JSONObject): Request {
         val url = when (genType) {
-            is TokenGeneratorType.Token007 -> "${ServerConfig.toolBoxUrl}/v2/convoai/token/generate"
+            is TokenGeneratorType.Token007 -> ServerConfig.toolboxRequestUrl("v2/convoai/token/generate")
         }
 
         return Request.Builder()

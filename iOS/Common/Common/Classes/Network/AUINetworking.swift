@@ -61,7 +61,10 @@ open class AUINetworking: NSObject {
             completion?(AUICommonError.httpError(-1, "request host is empty").toNSError(), nil)
             return
         }
-        var url = "\(model.host)\(model.interfaceName ?? "")"
+        var url = model.host
+        if let interfaceName = model.interfaceName, !interfaceName.isEmpty {
+            url = ToolboxURL.join(model.host, interfaceName)
+        }
         if model.method == .get {
             url = url.appendingParameters(parameters: model.getParameters())
         }
